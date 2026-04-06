@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantity Measurement App</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- POPUP -->
+    <div id="popup-overlay" class="popup-overlay">
+        <div class="popup-card" id="popup-card">
+            <span id="popup-icon" class="popup-icon">✅</span>
+            <h2 id="popup-title">Success</h2>
+            <p id="popup-message">Action completed.</p>
+            <button id="popup-btn" class="popup-btn" onclick="closePopup()">Continue</button>
+        </div>
+    </div>
+
+    <!-- AUTH -->
+    <div class="centreDiv" id="auth-page">
+        <div class="leftBannerDiv">
+            <div class="banner-circle">
+                <img src="logo.png" alt="Illustration">
+            </div>
+            <h1>Quanitity Measurement App</h1>
+        </div>
+
+        <div class="auth-container">
+            <div class="tabs">
+                <div id="login-tab" class="tab" onclick="switchTab('login')">LOGIN</div>
+                <div id="signup-tab" class="tab active" onclick="switchTab('signup')">SIGNUP</div>
+            </div>
+
+            <form id="auth-form">
+                <div class="input-group" id="name-group">
+                    <label>Full Name</label>
+                    <input type="text" id="fullname">
+                </div>
+
+                <div class="input-group">
+                    <label>Email Id</label>
+                    <input type="email" id="email" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Password</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="password" required>
+                        <span class="eye-icon">👁️‍🗨️</span>
+                    </div>
+                </div>
+
+                <div class="input-group" id="mobile-group">
+                    <label>Mobile Number</label>
+                    <input type="tel" id="mobile">
+                </div>
+
+                <button type="submit" class="submit-btn" id="submit-btn">Signup</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div id="dashboard">
+        <div class="dash-header">
+            <h2>Welcome To Quantity Measurement</h2>
+            <button class="logout-btn" onclick="triggerLogout()">Logout</button>
+        </div>
+
+        <div class="dash-content">
+            <p class="section-label">CHOOSE TYPE</p>
+            <div class="type-grid">
+                <div class="type-card active" onclick="setType('length', this)">
+                    <span class="type-card-icon">📏</span>
+                    <span class="type-card-text">Length</span>
+                </div>
+                <div class="type-card" onclick="setType('weight', this)">
+                    <span class="type-card-icon">⚖️</span>
+                    <span class="type-card-text">Weight</span>
+                </div>
+                <div class="type-card" onclick="setType('temp', this)">
+                    <span class="type-card-icon">🌡️</span>
+                    <span class="type-card-text">Temperature</span>
+                </div>
+                <div class="type-card" onclick="setType('volume', this)">
+                    <span class="type-card-icon">🥛</span>
+                    <span class="type-card-text">Volume</span>
+                </div>
+            </div>
+
+            <p class="section-label">CHOOSE ACTION</p>
+            <div class="action-bar">
+                <button class="action-btn active" onclick="setAction('compare', this)">Comparison</button>
+                <button class="action-btn" onclick="setAction('convert', this)">Conversion</button>
+                <button class="action-btn" onclick="setAction('arithmetic', this)">Arithmetic</button>
+            </div>
+
+            <div class="tool-container">
+                <div class="val-box">
+                    <label id="lbl-left">VALUE 1</label>
+                    <input type="number" id="val-left" value="1" oninput="calc()">
+                    <select id="unit-left" onchange="calc()"></select>
+                </div>
+
+                <div id="op-icon" class="op-circle">
+                    <span>=</span>
+                </div>
+
+                <div class="val-box">
+                    <label id="lbl-right">VALUE 2</label>
+                    <input type="number" id="val-right" value="1" oninput="calc()">
+                    <select id="unit-right" onchange="calc()"></select>
+                </div>
+            </div>
+
+            <div class="result-panel" id="result-panel" style="display: none;">
+                <div class="res-col">
+                    <label>RESULT</label>
+                    <div id="res-display" class="result-val">Equal</div>
+                </div>
+                <select id="unit-res" class="res-select" onchange="calc()"></select>
+            </div>
+        </div>
+    </div>
+
+    <!-- JS -->
+    <script src="script.js"></script>
+</body>
+
+</html>
